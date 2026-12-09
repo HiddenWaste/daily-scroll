@@ -1,0 +1,13 @@
+# /etc/udev/rules.d/99-kindle.rules
+#
+# When the Kindle (Lab126 1949:0004) is plugged in, tag it for systemd and ask
+# every user's systemd instance to start kindle-connected.service.
+#
+#   ACTION=="add"               only on plug-in, not on removal
+#   SUBSYSTEM / DEVTYPE         match the whole USB device, not each interface
+#   ATTR{idVendor/idProduct}    the IDs lsusb printed
+#   TAG+="systemd"              makes systemd create a .device unit for it
+#   SYSTEMD_USER_WANTS          that .device unit "wants" this *user* service
+ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", \
+  ATTR{idVendor}=="1949", ATTR{idProduct}=="0004", \
+  TAG+="systemd", ENV{SYSTEMD_USER_WANTS}+="kindle-connected.service"

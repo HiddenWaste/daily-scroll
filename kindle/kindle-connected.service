@@ -1,0 +1,14 @@
+# ~/.config/systemd/user/kindle-connected.service
+#
+# A *user* service: it runs as you, inside your login session, so it can reach
+# your session D-Bus and therefore dunst. Started by udev (see 99-kindle.rules),
+# so it needs no [Install] section and is never "enabled".
+
+[Unit]
+Description=Notify when the Kindle is plugged in
+
+[Service]
+# oneshot = run the command to completion, then the service is done.
+Type=oneshot
+# %h expands to your home directory.
+ExecStart=%h/.local/bin/kindle-notify.sh
