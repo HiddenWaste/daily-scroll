@@ -1,0 +1,22 @@
+# Changelogs the scroll follows, one per line:
+#
+#   Name | URL | only titles matching this (optional, grep -E, ignores case)
+#
+# The URL can be:
+#   - a changelog file with one heading per version. A normal github.com
+#     ".../blob/..." link works, it gets turned into the raw file.
+#   - an RSS or Atom feed. Use this for projects that publish a separate page
+#     per version, because the feed's own URL never changes:
+#       GitHub releases  https://github.com/OWNER/REPO/releases.atom
+#       Steam game       https://store.steampowered.com/feeds/news/app/APPID/
+#         (APPID is the number in the game's store URL. Steam feeds mix patch
+#          notes with sales and events, which is what the third column is for.)
+#
+# A new line prints nothing at first. It starts from the version that is
+# current when it is first checked, and prints whatever comes after.
+
+Zellij | https://github.com/zellij-org/zellij/blob/main/CHANGELOG.md
+
+# Examples, remove the # to follow them:
+# Neovim | https://github.com/neovim/neovim/releases.atom | ^nvim [0-9]
+# Stardew Valley | https://store.steampowered.com/feeds/news/app/413150/ | update|patch|hotfix|[0-9]\.[0-9]

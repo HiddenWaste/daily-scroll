@@ -27,6 +27,10 @@ TARGET_SCRIPTS = [
         "title": "Terminal Trove: Tool of the Week",
         "script": "terminal-trove.py",
     },
+    {
+        "title": "Changelogs",
+        "script": "changelogs.py",
+    },
 ]
 
 OUTPUT_PDF = "daily_scroll.pdf"

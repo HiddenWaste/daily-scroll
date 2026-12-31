@@ -1,3 +1,9 @@
 credentials.json
 token.json
 *.pdf
+
+# Changelog checker: what it has seen, found and printed
+changelogs/state/
+changelogs/new/
+changelogs/printed/
+changelogs/last-check.log

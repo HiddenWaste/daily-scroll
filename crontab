@@ -1,0 +1,8 @@
+# The Daily Scroll's timed jobs, all in one place.
+# Edit this file, then run ./install-crontab.sh to apply it.
+# @DIR@ becomes the folder this repo is in.
+#
+# min hour day month weekday  command
+
+# Look for new changelog entries every 3 hours (00:05, 03:05, 06:05, ...)
+5 */3 * * *  "@DIR@/changelogs/check-changelogs.sh" > "@DIR@/changelogs/last-check.log" 2>&1
