@@ -9,7 +9,7 @@ from pathlib import Path
 # = {{{
 
 CHANGELOG_DIR = Path(__file__).resolve().parent.parent / "changelogs"
-MAX_LINES = 60  # per app, so one huge release can't take over the scroll
+MAX_LINES = 60  # per app, not counting blank ones, so one huge release can't take over the scroll
 
 # = }}}
 
@@ -49,9 +49,13 @@ def print_app(name, changes):
     print("=" * 60)
 
     lines = changes.splitlines()
-    print("\n".join(lines[:MAX_LINES]).rstrip())
+    cut = printed = 0
+    while cut < len(lines) and printed < MAX_LINES:
+        printed += bool(lines[cut].strip())
+        cut += 1
+    print("\n".join(lines[:cut]).rstrip())
 
-    left_out = lines[MAX_LINES:]
+    left_out = [l for l in lines[cut:] if l.strip()]
     if left_out:
         versions = [l[3:] for l in left_out if re.match(r"## \S", l)]
         note = f"[... {len(left_out)} more lines not printed"

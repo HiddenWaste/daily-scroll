@@ -28,6 +28,9 @@ scroll-creation.py → scrapers/changelogs.py prints them → printed/<date>/*.t
   only a bare heading on release day.
 - **When it stops being new.** The day after it's printed. Rebuilding on the same
   day prints it again, and anything found while no scroll was made waits.
+- **One file per version.** If a version's heading only links to a file (All the
+  Mods 10), or the source is a GitHub folder (GT New Horizons), the notes are
+  downloaded from that version's own file.
 - **Length.** 60 lines per app, then a note on what was left out. Change
   `MAX_LINES` in `scrapers/changelogs.py`.
 - **Broken sources** show up as a line at the end of the section.

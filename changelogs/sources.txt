@@ -3,10 +3,11 @@
 #   Name | URL | only titles matching this (optional, grep -E, ignores case)
 #
 # The URL can be:
-#   - a changelog file with one heading per version. A normal github.com
+#   - a changelog file with a heading per version. A normal github.com
 #     ".../blob/..." link works, it gets turned into the raw file.
-#   - an RSS or Atom feed. Use this for projects that publish a separate page
-#     per version, because the feed's own URL never changes:
+#   - a GitHub folder with a file per version, as a github.com ".../tree/..."
+#     link. New files in it are new versions.
+#   - an RSS or Atom feed:
 #       GitHub releases  https://github.com/OWNER/REPO/releases.atom
 #       Steam game       https://store.steampowered.com/feeds/news/app/APPID/
 #         (APPID is the number in the game's store URL. Steam feeds mix patch
@@ -15,8 +16,21 @@
 # A new line prints nothing at first. It starts from the version that is
 # current when it is first checked, and prints whatever comes after.
 
+# --- Apps and tools ---
+Zen Browser | https://zen-browser.app/feed.xml
 Zellij | https://github.com/zellij-org/zellij/blob/main/CHANGELOG.md
+Hyprland | https://github.com/hyprwm/Hyprland/releases.atom
+REAPER | https://www.reaper.fm/whatsnew.txt
+# Only the app itself, not the container image, Kubernetes operator and so on
+Tailscale | https://tailscale.com/changelog/index.xml | ^Tailscale v[0-9]
+yazi | https://github.com/sxyazi/yazi/blob/main/CHANGELOG.md
+starship | https://github.com/starship/starship/blob/main/CHANGELOG.md
+kitty | https://github.com/kovidgoyal/kitty/blob/master/docs/changelog.rst
 
-# Examples, remove the # to follow them:
-# Neovim | https://github.com/neovim/neovim/releases.atom | ^nvim [0-9]
-# Stardew Valley | https://store.steampowered.com/feeds/news/app/413150/ | update|patch|hotfix|[0-9]\.[0-9]
+# --- Games ---
+Civilization VII | https://store.steampowered.com/feeds/news/app/1295660/ | ^update [0-9]|patch|hotfix
+One Piece: Grand Gourmet | https://store.steampowered.com/feeds/news/app/3905010/ | update data|patch|hotfix
+Ascend to Zero | https://store.steampowered.com/feeds/news/app/2697940/ | patch notes|major update|hotfix
+All the Mods 10 | https://github.com/AllTheMods/ATM-10/blob/main/CHANGELOG.md
+# Full releases only, not the daily builds, betas and release candidates
+GT New Horizons | https://github.com/GTNewHorizons/DreamAssemblerXXL/tree/HEAD/releases/changelogs | ^changelog from [0-9.]+ to [0-9.]+$
